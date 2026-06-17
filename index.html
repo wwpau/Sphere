@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rugby & Haltero FR</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <img src="assets/images/Logo1.png" alt="Logo" class="main-logo" onerror="this.src='https://via.placeholder.com/50x50?text=Logo'"> 
+            
+            <nav class="main-nav">
+                <a href="#" id="nav-actu" class="active" onclick="cambiarPestana('actu')">DERNIÈRES ACTUALITÉS</a>
+                <a href="#" id="nav-interviews" onclick="cambiarPestana('interviews')">INTERVIEWS</a>
+                <a href="#" id="nav-lieux" onclick="cambiarPestana('lieux')">LIEUX D’ENTRAÎNEMENT</a>
+                <a href="#" id="nav-occasion" onclick="cambiarPestana('occasion')">ESPACE OCCASION</a>
+            </nav>
+            
+            <div class="user-actions">
+                <span class="icon">🔔</span>
+                <span class="icon badge-container" onclick="toggleChat()" style="cursor: pointer;">📧<span class="badge">3</span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+        
+        <aside class="profile-sidebar">
+            <div class="profile-card">
+                <img src="assets/images/pseudo.jpg" alt="Profile" class="profile-img" onerror="this.src='https://via.placeholder.com/100x100?text=Profil'">
+                <h2>Paula Andrea</h2>
+                <div class="stats">
+                    <div><span>Abonnements</span><strong>1000</strong></div>
+                    <div><span>Abonnés</span><strong>500</strong></div>
+                    <div><span>Activités</span><strong>+50</strong></div>
+                </div>
+                <div class="sport-info">
+                    <p>🏋️‍♀️ Haltérophilie </p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="feed-container">
+            
+            <div id="section-actu" class="tab-content">
+                <div class="publish-box">
+                    <textarea id="postContent" placeholder="Partagez votre entraînement..."></textarea>
+                    
+                    <div class="publish-footer" style="display: flex; justify-content: flex-end; align-items: center; gap: 15px;">
+                        <input type="file" id="postImageInput" accept="image/*" style="display: none;" onchange="updateImageIndicator()">
+                        
+                        <label for="postImageInput" style="cursor: pointer; display: flex; align-items: center; margin: 0;">
+                            <img src="assets/images/agregar.png" style="width: 22px; height: 22px; object-fit: contain; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                        </label>
+                        
+                        <button onclick="handlePublish()" class="btn-envoyer" style="margin: 0;">Publier</button>
+                    </div>
+                </div>
+                <div id="news-feed">
+                    <p class="loading">Chargement des activités...</p>
+                </div>
+            </div>
+
+        </main>
+
+        <aside class="widgets-sidebar">
+            <div class="widget">
+                <h3>Challenges</h3>
+                <p>Inscrivez-vous à un challenge pour rester au top.</p>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="scripts/api/api-client.js"></script>
+ 
+</body>
+</html>
